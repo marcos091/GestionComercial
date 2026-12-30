@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="GestionComercial.Api/GestionComercial.Api.csproj" />
+  <Project Path="GestionComercial.Application/GestionComercial.Application.csproj" />
+  <Project Path="GestionComercial.Domain/GestionComercial.Domain.csproj" />
+  <Project Path="GestionComercial.Infrastructure/GestionComercial.Infrastructure.csproj" />
+</Solution>

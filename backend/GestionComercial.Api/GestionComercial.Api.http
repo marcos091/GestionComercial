@@ -1,0 +1,11 @@
+@GestionComercial.Api_HostAddress = http://localhost:5140
+
+GET {{GestionComercial.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{GestionComercial.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
