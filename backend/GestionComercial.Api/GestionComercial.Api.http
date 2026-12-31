@@ -31,4 +31,45 @@ Content-Type: application/json
 ### Desactivar una categoría (baja lógica)
 DELETE {{GestionComercial.Api_HostAddress}}/api/categorias/1
 
+### Listar productos activos (usar ?incluirInactivos=true y/o ?categoriaId=1)
+GET {{GestionComercial.Api_HostAddress}}/api/productos
+Accept: application/json
+
+### Listar productos con stock bajo (StockActual <= StockMinimo)
+GET {{GestionComercial.Api_HostAddress}}/api/productos/stock-bajo
+Accept: application/json
+
+### Obtener un producto por Id
+GET {{GestionComercial.Api_HostAddress}}/api/productos/1
+Accept: application/json
+
+### Crear un producto
+POST {{GestionComercial.Api_HostAddress}}/api/productos
+Content-Type: application/json
+Accept: application/json
+
+{
+  "nombre": "Agua mineral 500ml",
+  "categoriaId": 1,
+  "precio": 1500,
+  "stockInicial": 20,
+  "stockMinimo": 5,
+  "unidadMedida": "botella"
+}
+
+### Actualizar un producto existente (no modifica el stock actual)
+PUT {{GestionComercial.Api_HostAddress}}/api/productos/1
+Content-Type: application/json
+
+{
+  "nombre": "Agua mineral sin gas 500ml",
+  "categoriaId": 1,
+  "precio": 1650,
+  "stockMinimo": 6,
+  "unidadMedida": "botella"
+}
+
+### Desactivar un producto (baja lógica)
+DELETE {{GestionComercial.Api_HostAddress}}/api/productos/1
+
 ###
