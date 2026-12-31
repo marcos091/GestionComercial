@@ -1,3 +1,4 @@
+using GestionComercial.Application.Common.Interfaces;
 using GestionComercial.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -6,7 +7,7 @@ namespace GestionComercial.Infrastructure.Persistence;
 /// <summary>
 /// Contexto principal de Entity Framework Core para la base de datos de GestionComercial.
 /// </summary>
-public class AppDbContext : DbContext
+public class AppDbContext : DbContext, IAppDbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
