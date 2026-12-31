@@ -1,4 +1,6 @@
+using GestionComercial.Application.Common.Interfaces;
 using GestionComercial.Infrastructure.Persistence;
+using GestionComercial.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -24,6 +26,12 @@ public static class DependencyInjection
 
         services.AddDbContext<AppDbContext>(options =>
             options.UseNpgsql(connectionString));
+
+        // Reutiliza la misma instancia scoped de AppDbContext cuando se pide IAppDbContext.
+        services.AddScoped<IAppDbContext>(provider =>
+            provider.GetRequiredService<AppDbContext>());
+
+        services.AddScoped<INegocioActual, NegocioActualFijo>();
 
         return services;
     }

@@ -3,9 +3,32 @@
 GET {{GestionComercial.Api_HostAddress}}/openapi/v1.json
 Accept: application/json
 
-###
-
-GET {{GestionComercial.Api_HostAddress}}/weatherforecast/
+### Listar categorías activas (usar ?incluirInactivas=true para ver todas)
+GET {{GestionComercial.Api_HostAddress}}/api/categorias
 Accept: application/json
+
+### Obtener una categoría por Id
+GET {{GestionComercial.Api_HostAddress}}/api/categorias/1
+Accept: application/json
+
+### Crear una categoría
+POST {{GestionComercial.Api_HostAddress}}/api/categorias
+Content-Type: application/json
+Accept: application/json
+
+{
+  "nombre": "Bebidas"
+}
+
+### Actualizar una categoría existente
+PUT {{GestionComercial.Api_HostAddress}}/api/categorias/1
+Content-Type: application/json
+
+{
+  "nombre": "Bebidas frías"
+}
+
+### Desactivar una categoría (baja lógica)
+DELETE {{GestionComercial.Api_HostAddress}}/api/categorias/1
 
 ###
