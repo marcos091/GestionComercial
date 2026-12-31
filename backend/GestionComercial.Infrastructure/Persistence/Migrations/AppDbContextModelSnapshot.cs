@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261231174539_SemillaNegocioInicial";
+    public override string LastMigrationId => "20261231185058_SemillaProveedorVarios";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -400,6 +400,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("NegocioId");
 
                 b.ToTable("Proveedores");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        Activo = true,
+                        NegocioId = 1,
+                        Nombre = "Varios"
+                    });
             });
 
         modelBuilder.Entity("GestionComercial.Domain.Entities.Usuario", b =>
