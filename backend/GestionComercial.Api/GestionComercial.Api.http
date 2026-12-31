@@ -104,4 +104,30 @@ Content-Type: application/json
 ### Desactivar un proveedor (baja lógica)
 DELETE {{GestionComercial.Api_HostAddress}}/api/proveedores/2
 
+### Listar ingresos de mercadería (más recientes primero)
+GET {{GestionComercial.Api_HostAddress}}/api/ingresos-mercaderia
+Accept: application/json
+
+### Listar ingresos filtrando por rango de fechas y proveedor ('hasta' sin hora incluye el día completo, en UTC)
+GET {{GestionComercial.Api_HostAddress}}/api/ingresos-mercaderia?desde=2026-12-01&hasta=2026-12-31&proveedorId=1
+Accept: application/json
+
+### Obtener un ingreso de mercadería con sus detalles
+GET {{GestionComercial.Api_HostAddress}}/api/ingresos-mercaderia/1
+Accept: application/json
+
+### Registrar un ingreso de mercadería (suma stock; el total lo calcula el servidor)
+POST {{GestionComercial.Api_HostAddress}}/api/ingresos-mercaderia
+Content-Type: application/json
+Accept: application/json
+
+{
+  "proveedorId": 1,
+  "numeroComprobante": "0001-00012345",
+  "detalles": [
+    { "productoId": 1, "cantidad": 24, "costoUnitario": 900 },
+    { "productoId": 2, "cantidad": 5.5, "costoUnitario": 3200.50 }
+  ]
+}
+
 ###
