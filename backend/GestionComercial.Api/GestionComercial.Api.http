@@ -72,4 +72,36 @@ Content-Type: application/json
 ### Desactivar un producto (baja lógica)
 DELETE {{GestionComercial.Api_HostAddress}}/api/productos/1
 
+### Listar proveedores activos (usar ?incluirInactivos=true para ver todos)
+GET {{GestionComercial.Api_HostAddress}}/api/proveedores
+Accept: application/json
+
+### Obtener un proveedor por Id
+GET {{GestionComercial.Api_HostAddress}}/api/proveedores/1
+Accept: application/json
+
+### Crear un proveedor
+POST {{GestionComercial.Api_HostAddress}}/api/proveedores
+Content-Type: application/json
+Accept: application/json
+
+{
+  "nombre": "Distribuidora Central",
+  "telefono": "11-4555-1234",
+  "cuit": "30-71234567-9"
+}
+
+### Actualizar un proveedor existente
+PUT {{GestionComercial.Api_HostAddress}}/api/proveedores/2
+Content-Type: application/json
+
+{
+  "nombre": "Distribuidora Central SRL",
+  "telefono": "11-4555-9999",
+  "cuit": "30-71234567-9"
+}
+
+### Desactivar un proveedor (baja lógica)
+DELETE {{GestionComercial.Api_HostAddress}}/api/proveedores/2
+
 ###

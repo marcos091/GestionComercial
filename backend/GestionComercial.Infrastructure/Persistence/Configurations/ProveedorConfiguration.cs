@@ -22,5 +22,14 @@ public class ProveedorConfiguration : IEntityTypeConfiguration<Proveedor>
             .WithMany()
             .HasForeignKey(p => p.NegocioId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // Dato semilla inicial para registrar compras ocasionales sin un proveedor específico.
+        builder.HasData(new Proveedor
+        {
+            Id = 1,
+            Nombre = "Varios",
+            NegocioId = 1,
+            Activo = true
+        });
     }
 }
