@@ -1,4 +1,5 @@
 using GestionComercial.Application.Categorias;
+using GestionComercial.Application.IngresosMercaderia;
 using GestionComercial.Application.Productos;
 using GestionComercial.Application.Proveedores;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,6 +16,7 @@ public static class DependencyInjection
         services.AddScoped<ICategoriaService, CategoriaService>();
         services.AddScoped<IProductoService, ProductoService>();
         services.AddScoped<IProveedorService, ProveedorService>();
+        services.AddScoped<IIngresoMercaderiaService, IngresoMercaderiaService>();
 
         return services;
     }
