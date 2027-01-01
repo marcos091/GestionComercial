@@ -29,7 +29,7 @@ Decisiones destacadas:
 - [x] Categorías
 - [x] Productos con alerta de stock mínimo
 - [x] Proveedores
-- [ ] Ingreso de mercadería
+- [x] Ingreso de mercadería
 - [ ] Pedidos (mostrador y delivery)
 - [ ] Caja del día
 - [ ] Usuarios y login con JWT
@@ -59,3 +59,7 @@ dotnet test
 
 ## Autor
 **Aaron Marcos Ortega** · Analista Programador Universitario (UNJu) · [LinkedIn](https://www.linkedin.com/in/aaron-marcos-ortega)
+
+## Licencia
+© 2026 Aaron Marcos Ortega. Todos los derechos reservados.
+El código se publica únicamente como portafolio. No se autoriza su copia, modificación, distribución ni uso comercial sin permiso escrito del autor.
