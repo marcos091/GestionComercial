@@ -189,18 +189,15 @@ public class IngresoMercaderiaService : IIngresoMercaderiaService
         }
 
         // 4) El comprobante no puede repetirse para el mismo proveedor dentro del negocio.
+        //    Como siempre se normaliza a mayúsculas antes de guardar, la comparación directa
+        //    permite aprovechar el índice único de la base sin aplicar LOWER(...) en SQL.
         if (numeroComprobante is not null)
         {
-            // ToLowerInvariant del lado de C# evita diferencias por la cultura del servidor;
-            // del lado de la consulta, ToLower() se traduce a LOWER(...) en SQL.
-            var comprobanteEnMinusculas = numeroComprobante.ToLowerInvariant();
-
             var existeComprobante = await _context.IngresosMercaderia
                 .AnyAsync(
                     i => i.NegocioId == negocioId
                          && i.ProveedorId == dto.ProveedorId
-                         && i.NumeroComprobante != null
-                         && i.NumeroComprobante.ToLower() == comprobanteEnMinusculas,
+                         && i.NumeroComprobante == numeroComprobante,
                     cancellationToken);
 
             if (existeComprobante)
@@ -320,20 +317,22 @@ public class IngresoMercaderiaService : IIngresoMercaderiaService
 
     private static string? ValidarYNormalizarComprobante(string? numeroComprobante)
     {
-        var comprobanteLimpio = numeroComprobante?.Trim();
+        // Se normaliza a mayúsculas con cultura invariante antes de validar longitud y guardar,
+        // para que el valor validado coincida exactamente con el persistido y con el índice único.
+        var comprobanteNormalizado = numeroComprobante?.Trim().ToUpperInvariant();
 
-        if (string.IsNullOrWhiteSpace(comprobanteLimpio))
+        if (string.IsNullOrWhiteSpace(comprobanteNormalizado))
         {
             return null;
         }
 
-        if (comprobanteLimpio.Length > LongitudMaximaComprobante)
+        if (comprobanteNormalizado.Length > LongitudMaximaComprobante)
         {
             throw new ValidacionException(
                 $"El número de comprobante no puede superar los {LongitudMaximaComprobante} caracteres.");
         }
 
-        return comprobanteLimpio;
+        return comprobanteNormalizado;
     }
 
     /// <summary>
