@@ -26,6 +26,7 @@ public class GlobalExceptionHandler : IExceptionHandler
         {
             NoEncontradoException => (StatusCodes.Status404NotFound, "Recurso no encontrado"),
             ValidacionException => (StatusCodes.Status400BadRequest, "Error de validación"),
+            ConflictoException => (StatusCodes.Status409Conflict, "Conflicto en la operación"),
             _ => (0, string.Empty)
         };
 

@@ -10,4 +10,7 @@ public class Producto : EntidadDeNegocio
     public decimal StockMinimo { get; set; }
     public string UnidadMedida { get; set; } = "unidad";
     public bool Activo { get; set; } = true;
+
+    // Token de concurrencia optimista para evitar que dos operaciones simultáneas pisen cambios.
+    public uint Version { get; set; }
 }

@@ -36,6 +36,14 @@ public class AppDbContext : DbContext, IAppDbContext
         {
             return await base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
         }
+        catch (DbUpdateConcurrencyException ex)
+        {
+            var mensaje = ex.Entries.Any(e => e.Entity is Producto)
+                ? "El stock del producto fue modificado por otra operación. Volvé a intentar."
+                : "El registro fue modificado por otra operación simultánea. Volvé a intentar.";
+
+            throw new ConflictoException(mensaje, ex);
+        }
         catch (DbUpdateException ex) when (EsViolacionDeComprobanteUnico(ex))
         {
             var comprobante = ex.Entries

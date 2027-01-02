@@ -35,5 +35,10 @@ public class ProductoConfiguration : IEntityTypeConfiguration<Producto>
             .WithMany()
             .HasForeignKey(p => p.CategoriaId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // Token de concurrencia optimista: Npgsql mapea uint + IsRowVersion() a la columna
+        // de sistema xmin de PostgreSQL sin crear una columna nueva en la tabla.
+        builder.Property(p => p.Version)
+            .IsRowVersion();
     }
 }
