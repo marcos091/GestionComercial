@@ -222,7 +222,39 @@ public class IngresoMercaderiaServiceTests
     }
 
     [Fact]
-    public async Task RegistrarAsync_ComprobanteRepetidoMismoProveedor_LanzaValidacionException()
+    public async Task RegistrarAsync_ComprobanteEnMinusculasYConEspacios_SeGuardaNormalizadoEnMayusculas()
+    {
+        await using var context = AppDbContextFactory.CrearEnMemoria();
+        await SembrarNegociosAsync(context);
+        var proveedor = await SembrarProveedorAsync(context, NegocioPrincipalId);
+        var pan = await SembrarProductoAsync(context, NegocioPrincipalId, "Pan", stockInicial: 0m);
+        context.ChangeTracker.Clear();
+
+        var servicio = CrearServicio(context);
+
+        var resultado = await servicio.RegistrarAsync(new CrearIngresoDto(
+            ProveedorId: proveedor.Id,
+            NumeroComprobante: "  fa-0012-b  ",
+            Detalles: [new CrearDetalleIngresoDto(pan.Id, Cantidad: 1m, CostoUnitario: 100m)]));
+
+        var ingresoEnDb = await context.IngresosMercaderia
+            .AsNoTracking()
+            .SingleAsync(i => i.Id == resultado.Id);
+
+        Assert.Equal("FA-0012-B", resultado.NumeroComprobante);
+        Assert.Equal("FA-0012-B", ingresoEnDb.NumeroComprobante);
+    }
+
+    // Nota: la captura de DbUpdateException por violación del índice único en PostgreSQL (código 23505)
+    // ante dos registros simultáneos se verifica contra la base PostgreSQL real, ya que el proveedor
+    // EF Core InMemory no aplica índices únicos ni emite PostgresException.
+    [Theory]
+    [InlineData("A-0001", " a-0001 ")]
+    [InlineData("fac-0001", "FAC-0001")]
+    [InlineData("Fac-0001", "fAc-0001")]
+    public async Task RegistrarAsync_ComprobanteRepetidoMismoProveedor_LanzaValidacionException(
+        string primerComprobante,
+        string segundoComprobante)
     {
         await using var context = AppDbContextFactory.CrearEnMemoria();
         await SembrarNegociosAsync(context);
@@ -234,16 +266,42 @@ public class IngresoMercaderiaServiceTests
 
         await servicio.RegistrarAsync(new CrearIngresoDto(
             ProveedorId: proveedor.Id,
-            NumeroComprobante: "A-0001",
+            NumeroComprobante: primerComprobante,
             Detalles: [new CrearDetalleIngresoDto(pan.Id, Cantidad: 1m, CostoUnitario: 100m)]));
 
-        // Mismo comprobante con otras mayúsculas y espacios: debe detectarse como repetido.
+        // Mismo comprobante con distinta capitalización y/o espacios: debe detectarse como repetido.
         var repetido = new CrearIngresoDto(
             ProveedorId: proveedor.Id,
-            NumeroComprobante: " a-0001 ",
+            NumeroComprobante: segundoComprobante,
             Detalles: [new CrearDetalleIngresoDto(pan.Id, Cantidad: 2m, CostoUnitario: 100m)]);
 
         await Assert.ThrowsAsync<ValidacionException>(() => servicio.RegistrarAsync(repetido));
+    }
+
+    [Fact]
+    public async Task RegistrarAsync_DosIngresosSinComprobanteMismoProveedor_SePermitenAmbos()
+    {
+        await using var context = AppDbContextFactory.CrearEnMemoria();
+        await SembrarNegociosAsync(context);
+        var proveedor = await SembrarProveedorAsync(context, NegocioPrincipalId);
+        var pan = await SembrarProductoAsync(context, NegocioPrincipalId, "Pan", stockInicial: 0m);
+        context.ChangeTracker.Clear();
+
+        var servicio = CrearServicio(context);
+
+        var primero = await servicio.RegistrarAsync(new CrearIngresoDto(
+            ProveedorId: proveedor.Id,
+            NumeroComprobante: null,
+            Detalles: [new CrearDetalleIngresoDto(pan.Id, Cantidad: 1m, CostoUnitario: 100m)]));
+
+        var segundo = await servicio.RegistrarAsync(new CrearIngresoDto(
+            ProveedorId: proveedor.Id,
+            NumeroComprobante: "   ",
+            Detalles: [new CrearDetalleIngresoDto(pan.Id, Cantidad: 2m, CostoUnitario: 100m)]));
+
+        Assert.Null(primero.NumeroComprobante);
+        Assert.Null(segundo.NumeroComprobante);
+        Assert.Equal(2, await context.IngresosMercaderia.AsNoTracking().CountAsync());
     }
 
     [Fact]

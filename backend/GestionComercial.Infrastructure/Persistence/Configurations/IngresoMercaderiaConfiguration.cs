@@ -6,6 +6,9 @@ namespace GestionComercial.Infrastructure.Persistence.Configurations;
 
 public class IngresoMercaderiaConfiguration : IEntityTypeConfiguration<IngresoMercaderia>
 {
+    public const string IndiceComprobanteUnico =
+        "IX_IngresosMercaderia_NegocioId_ProveedorId_NumeroComprobante";
+
     public void Configure(EntityTypeBuilder<IngresoMercaderia> builder)
     {
         builder.Property(i => i.NumeroComprobante)
@@ -13,6 +16,13 @@ public class IngresoMercaderiaConfiguration : IEntityTypeConfiguration<IngresoMe
 
         builder.Property(i => i.Total)
             .HasPrecision(18, 2);
+
+        // Garantiza a nivel de base que no existan dos ingresos con el mismo comprobante
+        // para el mismo proveedor y negocio. En PostgreSQL los valores NULL no chocan entre sí,
+        // por lo que siguen permitiéndose múltiples ingresos sin comprobante.
+        builder.HasIndex(i => new { i.NegocioId, i.ProveedorId, i.NumeroComprobante })
+            .IsUnique()
+            .HasDatabaseName(IndiceComprobanteUnico);
 
         builder.HasOne(i => i.Negocio)
             .WithMany()
